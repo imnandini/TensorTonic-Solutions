@@ -4,4 +4,12 @@ def auc(fpr: list, tpr: list) -> float:
     """
     Returns the area as a float.
     """
-    return float(np.trapezoid(tpr, fpr))
+    area = 0.0
+
+    for i in range(1, len(fpr)):
+        width = fpr[i] - fpr[i - 1]
+        height = (tpr[i] + tpr[i - 1]) / 2
+
+        area += width * height
+
+    return float(area)
